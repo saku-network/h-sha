@@ -8,21 +8,151 @@
     <title>放射</title>
     <link rel="icon" type="image/svg+xml" href="assets/img/hosha.svg">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="assets/js/lib/three.min.js" defer></script>
-    <script src="assets/js/lib/particles.js" defer></script>
     <script src="assets/js/lib/vanta.fog.min.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="assets/js/splash.js" defer></script>
   </head>
   <body>
-    <div class="grid" aria-hidden="true"></div>
-    <div id="particles-container" aria-hidden="true"></div>
     <div id="vanta-fog-container" aria-hidden="true"></div>
     <div id="homeContent">
       <div class="title-stack">
         <img class="cat-on-title" src="assets/img/cat.png" alt="">
         <h1 class="text-7xl font-medium home-gradient">放射</h1>
       </div>
-      <div class="toolbar" aria-hidden="true"></div>
+      <div class="toolbar">
+        <button class="app-launcher" id="apps-toggle" type="button" aria-label="Open apps menu" aria-expanded="false" aria-controls="app-menu" title="Apps">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="7" y="7" width="14" height="14" rx="4"/>
+            <rect x="27" y="7" width="14" height="14" rx="4"/>
+            <rect x="7" y="27" width="14" height="14" rx="4"/>
+            <rect x="27" y="27" width="14" height="14" rx="4"/>
+          </svg>
+        </button>
+      </div>
     </div>
+    <div class="splash-toast home-splash" id="home-splash" data-splash aria-live="polite"></div>
+    <section class="app-menu" id="app-menu" aria-label="Apps" aria-hidden="true" hidden>
+      <div class="app-menu-header">
+        <h2>Apps</h2>
+        <button class="panel-close" id="apps-close" type="button" aria-label="Close apps menu">×</button>
+      </div>
+      <div class="app-menu-grid">
+        <button class="app-menu-item" id="browser-toggle" type="button" aria-label="Open Browser">
+          <img src="assets/img/browser.png" alt="Browser">
+        </button>
+        <a class="app-menu-item" id="netflix-toggle" href="./netflix.html" target="_blank" rel="noopener noreferrer" aria-label="Open Netflix">
+          <img src="netflxu/netflix.png" alt="Netflix">
+        </a>
+        <button class="app-menu-item" id="games-toggle" type="button" aria-label="Open Steam">
+          <img src="assets/img/steam.png" alt="Steam">
+        </button>
+      </div>
+    </section>
+    <section class="game-library" id="game-library" aria-label="Game library" hidden>
+      <header class="steam-header">
+        <h2 class="steam-brand">Steam</h2>
+        <div class="steam-search">
+          <button class="random-game" id="random-game" type="button" aria-label="Pick a random game" title="Pick a random game">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <circle cx="8" cy="8" r="1.25"/>
+              <circle cx="16" cy="8" r="1.25"/>
+              <circle cx="12" cy="12" r="1.25"/>
+              <circle cx="8" cy="16" r="1.25"/>
+              <circle cx="16" cy="16" r="1.25"/>
+            </svg>
+          </button>
+          <input id="game-search" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games">
+        </div>
+        <button class="panel-close" id="games-close" type="button" aria-label="Close games">×</button>
+      </header>
+      <div class="steam-section-header">
+        <div>
+          <h3>Ported Games</h3>
+          <p>Browse and play web ports.</p>
+        </div>
+        <label class="source-control" for="game-source">
+          <span>Source</span>
+          <select id="game-source" aria-label="Game source">
+            <option value="slyr">Slyr Ports</option>
+            <option value="local">My Ports</option>
+            <option value="seraph">Seraph</option>
+            <option value="truffled">Truffled</option>
+          </select>
+        </label>
+      </div>
+      <p class="game-status" id="game-status" role="status" aria-live="polite"></p>
+      <div class="game-list" id="game-list"></div>
+      <div class="game-stage" id="game-stage" hidden>
+        <div class="stage-header">
+          <h3 id="stage-title"></h3>
+          <button class="panel-close" id="game-back" type="button">Back to games</button>
+        </div>
+        <iframe id="game-frame" title="Game" allow="fullscreen; gamepad; autoplay; clipboard-read; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups"></iframe>
+      </div>
+    </section>
+    <section class="browser-app" id="browser-app" aria-label="Browser" hidden>
+      <header class="browser-chrome">
+        <div class="browser-tabbar">
+          <div class="browser-tabs" id="browser-tabs" role="tablist" aria-label="Browser tabs"></div>
+          <button class="browser-new-tab" id="browser-new-tab" type="button" aria-label="New tab" title="New tab">+</button>
+          <button class="browser-close" id="browser-close" type="button" aria-label="Close Browser" title="Close">×</button>
+        </div>
+        <form class="browser-toolbar" id="browser-form">
+          <button class="browser-control" id="browser-reload" type="button" aria-label="Reload" title="Reload">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.8 9A7.5 7.5 0 0 1 18 6.2L20 8M4 17v-5h5m10.2 3A7.5 7.5 0 0 1 6 17.8L4 16"/></svg>
+          </button>
+          <button class="browser-control" id="browser-forward" type="button" aria-label="Forward" title="Forward">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 7 5 5-5 5M18 12H5"/></svg>
+          </button>
+          <button class="browser-control" id="browser-home-button" type="button" aria-label="Home" title="Home">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+          </button>
+          <button class="browser-control" id="browser-back" type="button" aria-label="Back" title="Back">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m11 7-5 5 5 5M6 12h13"/></svg>
+          </button>
+          <div class="browser-address-wrap">
+            <input id="browser-address" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Search or enter an address" aria-label="Search or enter an address">
+            <button class="browser-control browser-bookmark" id="browser-bookmark" type="button" aria-label="Bookmark this page" aria-pressed="false" title="Bookmark this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4z"/></svg>
+            </button>
+          </div>
+          <button class="browser-control browser-eruda" id="browser-eruda" type="button" aria-label="Toggle Eruda JavaScript console" aria-pressed="false" title="Eruda JavaScript console">JS</button>
+        </form>
+      </header>
+      <main class="browser-content">
+        <section class="browser-home" id="browser-home" aria-label="Browser home">
+          <div class="browser-home-inner">
+            <h1>br0ws3</h1>
+            <div class="browser-quick-links" aria-label="Quick links">
+              <button type="button" data-browser-url="https://www.youtube.com/">YouTube</button>
+              <button type="button" data-browser-url="https://www.tiktok.com/">TikTok</button>
+              <button type="button" data-browser-url="https://duckduckgo.com/">DuckDuckGo</button>
+              <button type="button" data-browser-url="https://search.brave.com/">Brave</button>
+            </div>
+            <div class="browser-bookmark-list" id="browser-bookmark-list" aria-label="Bookmarks"></div>
+          </div>
+        </section>
+        <iframe id="browser-frame" title="Browser page" hidden allow="fullscreen; autoplay"></iframe>
+        <div class="splash-toast browser-splash" id="browser-splash" data-splash aria-live="polite"></div>
+      </main>
+      <footer class="browser-status">
+        <span id="browser-status" role="status" aria-live="polite">Ready</span>
+        <a id="browser-open-external" href="#" target="_blank" rel="noopener noreferrer" hidden>Open in new tab</a>
+      </footer>
+    </section>
+    <section class="roulette" id="roulette" aria-hidden="true" hidden>
+      <div class="roulette-dialog" role="status" aria-live="polite">
+        <h2>Picking a game</h2>
+        <div class="roulette-window">
+          <div class="roulette-track" id="roulette-track"></div>
+          <div class="roulette-marker"></div>
+        </div>
+      </div>
+    </section>
   </body>
 </html>
